@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            background-color: #eeeeee;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .calculator {
+            background-color: white;
+            width: 280px;
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px gray;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #display {
+            width: 95%;
+            height: 45px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 15px;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            height: 50px;
+            font-size: 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #dddddd;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #bbbbbb;
+        }
+
+        .operator {
+            background-color: orange;
+            color: white;
+        }
+
+        .equal {
+            background-color: green;
+            color: white;
+        }
+
+        .clear {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Calculator</h2>
+
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+
+            <button onclick="clearDisplay()" class="clear">C</button>
+            <button onclick="addValue('(')">(</button>
+            <button onclick="addValue(')')">)</button>
+            <button onclick="addValue('/')" class="operator">÷</button>
+
+            <button onclick="addValue('7')">7</button>
+            <button onclick="addValue('8')">8</button>
+            <button onclick="addValue('9')">9</button>
+            <button onclick="addValue('*')" class="operator">×</button>
+
+            <button onclick="addValue('4')">4</button>
+            <button onclick="addValue('5')">5</button>
+            <button onclick="addValue('6')">6</button>
+            <button onclick="addValue('-')" class="operator">−</button>
+
+            <button onclick="addValue('1')">1</button>
+            <button onclick="addValue('2')">2</button>
+            <button onclick="addValue('3')">3</button>
+            <button onclick="addValue('+')" class="operator">+</button>
+
+            <button onclick="addValue('0')">0</button>
+            <button onclick="addValue('.')">.</button>
+            <button onclick="deleteLast()">⌫</button>
+            <button onclick="calculate()" class="equal">=</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function addValue(value) {
+            document.getElementById("display").value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        function deleteLast() {
+            let display = document.getElementById("display");
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            let display = document.getElementById("display");
+
+            try {
+                let result = Function(
+                    '"use strict"; return (' + display.value + ')'
+                )();
+
+                if (!Number.isFinite(result)) {
+                    throw new Error("Invalid result");
+                }
+
+                display.value = result;
+
+            } catch {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
